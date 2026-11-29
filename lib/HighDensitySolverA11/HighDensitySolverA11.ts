@@ -36,9 +36,12 @@ export class HighDensitySolverA11 extends HighDensitySolverA01 {
   }
 
   constructor(props: HighDensitySolverA11Props) {
+    const traceThickness = props.traceThickness ?? 0.1
+    const traceMargin = props.traceMargin ?? 0.15
     super({
       ...props,
       cellSizeMm: getA11CellSizeMm(props),
+      traceMargin: Math.max(traceMargin, traceThickness),
     })
   }
 
